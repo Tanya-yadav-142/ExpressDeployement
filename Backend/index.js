@@ -17,7 +17,11 @@ mongoose.connect(process.env.MONGO_URL)
   .catch((err) => console.log(err));
 
   
-app.use("/api", employeeRoutes);
+// app.use("/api", employeeRoutes);
+app.get("/api",(req,res)=>{
+    res.render("page.ejs");
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
